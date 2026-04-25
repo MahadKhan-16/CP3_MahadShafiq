@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet & Nutrition | MuscleFitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="index.html">
+                Muscle<span class="text-neon-red">Fitness</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="workouts.html">Workouts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bmi.html">BMI Calc</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="diet.html">Nutrition</a></li>
+                    <li class="nav-item"><a class="nav-link" href="trainers.html">Trainers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button id="themeToggle" class="btn btn-icon btn-outline-light rounded-circle">
+                        <i class="fa-solid fa-sun" id="themeIcon"></i>
+                    </button>
+                    <a href="login.html" class="btn btn-neon-red px-4 py-2">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-5 mt-5 bg-darker border-bottom border-dark">
+        <div class="container text-center py-4">
+            <h1 class="display-4 fw-bold text-white mb-3">Nutrition <span class="text-neon-red">Planner</span></h1>
+            <p class="lead text-muted">Generate a customized diet plan based on your fitness goals.</p>
+        </div>
+    </header>
+
+    <!-- Diet Planner Section -->
+    <section class="py-5">
+        <div class="container py-4">
+            
+            <!-- Goal Selector Form -->
+            <div class="row justify-content-center mb-5">
+                <div class="col-md-8">
+                    <div class="card custom-bg-dark border-0 rounded-4 p-4 text-center">
+                        <h4 class="text-white mb-4">Select Your Primary Goal</h4>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <button class="btn btn-outline-danger btn-lg active diet-goal-btn px-4" data-goal="fatloss">Fat Loss</button>
+                            <button class="btn btn-outline-danger btn-lg diet-goal-btn px-4" data-goal="musclegain">Muscle Gain</button>
+                            <button class="btn btn-outline-danger btn-lg diet-goal-btn px-4" data-goal="maintenance">Maintenance</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Style UI for Diet -->
+            <div class="row g-4" id="dietDashboard">
+                <!-- Macro Breakdown -->
+                <div class="col-lg-4">
+                    <div class="card custom-bg-dark border-0 rounded-4 h-100 p-4">
+                        <h5 class="text-white fw-bold mb-4 border-bottom border-dark pb-2">Daily Macros</h5>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-light">Calories</span>
+                            <span class="fw-bold text-neon-red fs-4" id="calTarget">1,800 kcal</span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between text-muted small mb-1">
+                                <span>Protein</span>
+                                <span id="proteinTarget">150g (40%)</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-danger" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between text-muted small mb-1">
+                                <span>Carbs</span>
+                                <span id="carbsTarget">130g (35%)</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-warning" style="width: 35%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between text-muted small mb-1">
+                                <span>Fats</span>
+                                <span id="fatsTarget">50g (25%)</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-info" style="width: 25%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Water Reminder -->
+                        <div class="mt-auto pt-4 border-top border-dark">
+                            <h6 class="text-white mb-3"><i class="fa-solid fa-droplet text-info me-2"></i> Water Intake</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-muted">Target: 3.0 Liters</span>
+                                <button class="btn btn-sm btn-outline-info rounded-pill">+250ml</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal Plan Suggestions -->
+                <div class="col-lg-8">
+                    <div class="card custom-bg-dark border-0 rounded-4 h-100 p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-dark pb-2">
+                            <h5 class="text-white fw-bold mb-0">Meal Suggestions</h5>
+                            <button class="btn btn-sm btn-neon-red"><i class="fa-solid fa-arrows-rotate me-1"></i> Refresh</button>
+                        </div>
+
+                        <!-- Breakfast -->
+                        <div class="d-flex align-items-center p-3 bg-darker rounded-3 mb-3 hover-lift">
+                            <div class="bg-dark p-3 rounded-3 me-3 text-neon-red">
+                                <i class="fa-solid fa-egg fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="text-white mb-1">Breakfast</h6>
+                                <p class="text-muted small mb-0" id="breakfastMeal">3 Scrambled Eggs + Spinach + 1 slice Whole Wheat Toast</p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-danger">High Protein</span>
+                            </div>
+                        </div>
+
+                        <!-- Lunch -->
+                        <div class="d-flex align-items-center p-3 bg-darker rounded-3 mb-3 hover-lift">
+                            <div class="bg-dark p-3 rounded-3 me-3 text-warning">
+                                <i class="fa-solid fa-bowl-food fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="text-white mb-1">Lunch</h6>
+                                <p class="text-muted small mb-0" id="lunchMeal">Grilled Chicken Breast (200g) + Quinoa + Roasted Broccoli</p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-warning text-dark">Balanced</span>
+                            </div>
+                        </div>
+
+                        <!-- Dinner -->
+                        <div class="d-flex align-items-center p-3 bg-darker rounded-3 mb-3 hover-lift">
+                            <div class="bg-dark p-3 rounded-3 me-3 text-info">
+                                <i class="fa-solid fa-fish fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="text-white mb-1">Dinner</h6>
+                                <p class="text-muted small mb-0" id="dinnerMeal">Baked Salmon + Sweet Potato + Asparagus</p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-info text-dark">Healthy Fats</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 border-top border-dark bg-darker">
+        <div class="container text-center">
+            <h3 class="fw-bold text-uppercase mb-3">Muscle<span class="text-neon-red">Fitness</span></h3>
+            <p class="text-muted mb-0">&copy; 2026 MuscleFitness. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Trigger -->
+    <div class="ai-chatbot-trigger position-fixed bottom-0 end-0 m-4 z-index-10">
+        <button class="btn btn-neon-red rounded-circle p-3 shadow-lg d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-robot fs-4"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        // Mock Diet Plan Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const goalBtns = document.querySelectorAll('.diet-goal-btn');
+            
+            const plans = {
+                fatloss: {
+                    cal: '1,800 kcal', pro: '150g (40%)', carb: '130g (35%)', fat: '50g (25%)',
+                    bf: '3 Scrambled Eggs + Spinach + 1 slice Whole Wheat Toast',
+                    ln: 'Grilled Chicken Breast (200g) + Quinoa + Roasted Broccoli',
+                    dn: 'Baked Salmon + Zucchini Noodles + Asparagus'
+                },
+                musclegain: {
+                    cal: '3,200 kcal', pro: '180g (30%)', carb: '400g (50%)', fat: '70g (20%)',
+                    bf: 'Oatmeal (1 cup) + Whey Protein + Peanut Butter + Banana',
+                    ln: 'Lean Ground Beef (250g) + White Rice (2 cups) + Mixed Veggies',
+                    dn: 'Chicken Thighs (250g) + Sweet Potato (large) + Avocado'
+                },
+                maintenance: {
+                    cal: '2,500 kcal', pro: '160g (30%)', carb: '250g (45%)', fat: '65g (25%)',
+                    bf: 'Greek Yogurt + Berries + Granola + Honey',
+                    ln: 'Turkey Wrap (Whole Wheat) + Hummus + Side Salad',
+                    dn: 'Steak (200g) + Baked Potato + Green Beans'
+                }
+            };
+
+            goalBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Update Active Button
+                    goalBtns.forEach(b => {
+                        b.classList.remove('active');
+                        b.classList.add('btn-outline-danger');
+                        b.classList.remove('btn-danger');
+                    });
+                    e.target.classList.add('active', 'btn-danger');
+                    e.target.classList.remove('btn-outline-danger');
+
+                    // Update Data
+                    const goal = e.target.getAttribute('data-goal');
+                    const data = plans[goal];
+
+                    document.getElementById('calTarget').textContent = data.cal;
+                    document.getElementById('proteinTarget').textContent = data.pro;
+                    document.getElementById('carbsTarget').textContent = data.carb;
+                    document.getElementById('fatsTarget').textContent = data.fat;
+                    
+                    document.getElementById('breakfastMeal').textContent = data.bf;
+                    document.getElementById('lunchMeal').textContent = data.ln;
+                    document.getElementById('dinnerMeal').textContent = data.dn;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

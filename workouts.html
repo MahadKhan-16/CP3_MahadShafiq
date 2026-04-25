@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workouts & Exercises | MuscleFitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="index.html">
+                Muscle<span class="text-neon-red">Fitness</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="workouts.html">Workouts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bmi.html">BMI Calc</a></li>
+                    <li class="nav-item"><a class="nav-link" href="diet.html">Nutrition</a></li>
+                    <li class="nav-item"><a class="nav-link" href="trainers.html">Trainers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button id="themeToggle" class="btn btn-icon btn-outline-light rounded-circle">
+                        <i class="fa-solid fa-sun" id="themeIcon"></i>
+                    </button>
+                    <a href="login.html" class="btn btn-neon-red px-4 py-2">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-5 mt-5 bg-darker border-bottom border-dark">
+        <div class="container text-center py-4">
+            <h1 class="display-4 fw-bold text-white mb-3">Workout <span class="text-neon-red">Plans</span></h1>
+            <p class="lead text-muted">Select a plan based on your level and goals, or browse our exercise library.</p>
+        </div>
+    </header>
+
+    <!-- Workout Plans Section -->
+    <section class="py-5">
+        <div class="container py-4">
+            <!-- Filter Tabs -->
+            <ul class="nav nav-pills justify-content-center mb-5" id="workoutTabs">
+                <li class="nav-item"><a class="nav-link active rounded-pill px-4 text-white" data-bs-toggle="pill" href="#weightLoss">Weight Loss</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-4 text-white" data-bs-toggle="pill" href="#muscleGain">Muscle Gain</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-4 text-white" data-bs-toggle="pill" href="#strength">Strength</a></li>
+                <li class="nav-item"><a class="nav-link rounded-pill px-4 text-white" data-bs-toggle="pill" href="#homeWorkout">Home Workout</a></li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- Weight Loss Plans -->
+                <div class="tab-pane fade show active" id="weightLoss">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card custom-bg-dark border-0 rounded-4 h-100 hover-lift">
+                                <div class="card-body p-4 text-center">
+                                    <div class="icon-box bg-red-gradient text-white mx-auto mb-3">
+                                        <i class="fa-solid fa-person-running fs-3"></i>
+                                    </div>
+                                    <h4 class="text-white fw-bold">HIIT Burn (Beginner)</h4>
+                                    <p class="text-muted">3 days/week • 30 mins</p>
+                                    <p class="small text-light mb-4">High intensity interval training designed to maximize calorie burn for beginners.</p>
+                                    <button class="btn btn-outline-light w-100 glowing-border add-plan-btn" data-plan="HIIT Burn (Beginner)">View Plan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card custom-bg-dark border-0 rounded-4 h-100 hover-lift">
+                                <div class="card-body p-4 text-center">
+                                    <div class="icon-box bg-red-gradient text-white mx-auto mb-3">
+                                        <i class="fa-solid fa-fire-flame-curved fs-3"></i>
+                                    </div>
+                                    <h4 class="text-white fw-bold">Cardio Shred (Inter)</h4>
+                                    <p class="text-muted">4 days/week • 45 mins</p>
+                                    <p class="small text-light mb-4">Advanced cardio and light weight circuits to shred fat fast while preserving muscle.</p>
+                                    <button class="btn btn-outline-light w-100 glowing-border add-plan-btn" data-plan="Cardio Shred (Inter)">View Plan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card custom-bg-dark border-neon-red rounded-4 h-100 hover-lift">
+                                <div class="card-body p-4 text-center">
+                                    <div class="icon-box bg-red-gradient text-white mx-auto mb-3">
+                                        <i class="fa-solid fa-droplet fs-3"></i>
+                                    </div>
+                                    <h4 class="text-white fw-bold">Extreme Sweat (Adv)</h4>
+                                    <p class="text-muted">5 days/week • 60 mins</p>
+                                    <p class="small text-light mb-4">For seasoned athletes wanting to cut fat. Intense circuits with minimal rest.</p>
+                                    <button class="btn btn-neon-red w-100 add-plan-btn" data-plan="Extreme Sweat (Adv)">View Plan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Muscle Gain Plans -->
+                <div class="tab-pane fade" id="muscleGain">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card custom-bg-dark border-0 rounded-4 h-100 hover-lift">
+                                <div class="card-body p-4 text-center">
+                                    <div class="icon-box bg-red-gradient text-white mx-auto mb-3">
+                                        <i class="fa-solid fa-dumbbell fs-3"></i>
+                                    </div>
+                                    <h4 class="text-white fw-bold">Hypertrophy Base (Beg)</h4>
+                                    <p class="text-muted">4 days/week • 45 mins</p>
+                                    <p class="small text-light mb-4">Focus on standard 3x10 rep ranges to build foundational muscle mass safely.</p>
+                                    <button class="btn btn-outline-light w-100 glowing-border add-plan-btn" data-plan="Hypertrophy Base (Beg)">View Plan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card custom-bg-dark border-neon-red rounded-4 h-100 hover-lift">
+                                <div class="card-body p-4 text-center">
+                                    <div class="icon-box bg-red-gradient text-white mx-auto mb-3">
+                                        <i class="fa-solid fa-gavel fs-3"></i>
+                                    </div>
+                                    <h4 class="text-white fw-bold">Push/Pull/Legs (Adv)</h4>
+                                    <p class="text-muted">6 days/week • 60-90 mins</p>
+                                    <p class="small text-light mb-4">The ultimate split for maximum muscle gain. High volume and intensity.</p>
+                                    <button class="btn btn-neon-red w-100 add-plan-btn" data-plan="Push/Pull/Legs (Adv)">View Plan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Strength -->
+                <div class="tab-pane fade" id="strength">
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <div class="card custom-bg-dark border-0 rounded-4 h-100 hover-lift">
+                                <div class="card-body p-4 text-center">
+                                    <div class="icon-box bg-red-gradient text-white mx-auto mb-3">
+                                        <i class="fa-solid fa-weight-hanging fs-3"></i>
+                                    </div>
+                                    <h4 class="text-white fw-bold">Power 5x5 Program</h4>
+                                    <p class="text-muted">3 days/week • 60 mins</p>
+                                    <p class="small text-light mb-4">The classic 5x5 routine focusing purely on Squat, Bench, and Deadlift for raw strength.</p>
+                                    <button class="btn btn-outline-light w-100 glowing-border add-plan-btn" data-plan="Power 5x5 Program">View Plan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Home Workout -->
+                <div class="tab-pane fade" id="homeWorkout">
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <div class="card custom-bg-dark border-0 rounded-4 h-100 hover-lift">
+                                <div class="card-body p-4 text-center">
+                                    <div class="icon-box bg-red-gradient text-white mx-auto mb-3">
+                                        <i class="fa-solid fa-house fs-3"></i>
+                                    </div>
+                                    <h4 class="text-white fw-bold">No-Equipment Warrior</h4>
+                                    <p class="text-muted">4 days/week • 20 mins</p>
+                                    <p class="small text-light mb-4">Bodyweight only. Pushups, squats, lunges, and burpees to stay fit anywhere.</p>
+                                    <button class="btn btn-outline-light w-100 glowing-border add-plan-btn" data-plan="No-Equipment Warrior">View Plan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercise Library -->
+    <section class="py-5 bg-darker border-top border-dark">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-white">Exercise <span class="text-neon-red">Library</span></h2>
+                <p class="text-muted">Master your form with our detailed guides.</p>
+            </div>
+            
+            <div class="row g-4 text-center mb-5">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="p-4 custom-bg-dark rounded-4 hover-lift cursor-pointer text-white category-btn" data-cat="Chest">
+                        <h5 class="fw-bold mb-0">Chest</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="p-4 custom-bg-dark rounded-4 hover-lift cursor-pointer text-white category-btn" data-cat="Back">
+                        <h5 class="fw-bold mb-0">Back</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="p-4 custom-bg-dark rounded-4 hover-lift cursor-pointer text-white category-btn" data-cat="Legs">
+                        <h5 class="fw-bold mb-0">Legs</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="p-4 custom-bg-dark rounded-4 hover-lift cursor-pointer text-white category-btn" data-cat="Arms">
+                        <h5 class="fw-bold mb-0">Arms</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="p-4 custom-bg-dark rounded-4 hover-lift cursor-pointer text-white category-btn" data-cat="Shoulders">
+                        <h5 class="fw-bold mb-0">Shoulders</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="p-4 custom-bg-dark rounded-4 hover-lift cursor-pointer text-white category-btn" data-cat="Core">
+                        <h5 class="fw-bold mb-0">Core</h5>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise Detail Container -->
+            <div id="exerciseDetailContainer">
+                <div class="mt-5 p-4 custom-bg-dark rounded-4 border-start border-4 border-danger fade-in">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="bg-dark rounded-3 d-flex flex-column align-items-center justify-content-center border-neon-red" style="height: 200px;">
+                                <i class="fa-solid fa-video text-neon-red fs-1 mb-2"></i>
+                                <span class="text-white fw-bold">Watch Tutorial</span>
+                            </div>
+                        </div>
+                        <div class="col-md-8 mt-4 mt-md-0">
+                            <h3 class="text-white fw-bold">Barbell Bench Press</h3>
+                            <span class="badge bg-danger mb-3">Chest</span>
+                            <p class="text-light">
+                                <strong>Steps:</strong>
+                                <ol class="text-muted">
+                                    <li>Lie on a flat bench. Grip the bar slightly wider than shoulder-width.</li>
+                                    <li>Lift the bar off the rack and hold it straight over you.</li>
+                                    <li>Breathe in and lower the bar slowly to your middle chest.</li>
+                                    <li>Push the bar back to the starting position as you breathe out.</li>
+                                </ol>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 border-top border-dark">
+        <div class="container text-center">
+            <h3 class="fw-bold text-uppercase mb-3">Muscle<span class="text-neon-red">Fitness</span></h3>
+            <p class="text-muted mb-0">&copy; 2026 MuscleFitness. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Trigger -->
+    <div class="ai-chatbot-trigger position-fixed bottom-0 end-0 m-4 z-index-10">
+        <button class="btn btn-neon-red rounded-circle p-3 shadow-lg d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-robot fs-4"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <style>
+        .nav-pills .nav-link.active {
+            background-color: var(--color-neon-red);
+        }
+        .cursor-pointer {
+            cursor: pointer;
+        }
+    </style>
+</body>
+</html>

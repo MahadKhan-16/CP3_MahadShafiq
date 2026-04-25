@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuscleFitness | Premium Gym & Fitness</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="index.html">
+                Muscle<span class="text-neon-red">Fitness</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="workouts.html">Workouts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bmi.html">BMI Calc</a></li>
+                    <li class="nav-item"><a class="nav-link" href="diet.html">Nutrition</a></li>
+                    <li class="nav-item"><a class="nav-link" href="trainers.html">Trainers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Language Switcher -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-globe"></i> <span id="currentLang">EN</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item lang-btn" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item lang-btn" href="#" data-lang="ur">Urdu</a></li>
+                            <li><a class="dropdown-item lang-btn" href="#" data-lang="ar">Arabic</a></li>
+                            <li><a class="dropdown-item lang-btn" href="#" data-lang="fr">French</a></li>
+                        </ul>
+                    </div>
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="btn btn-icon btn-outline-light rounded-circle">
+                        <i class="fa-solid fa-sun" id="themeIcon"></i>
+                    </button>
+                    <!-- Login Button -->
+                    <a href="login.html" class="btn btn-neon-red px-4 py-2">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section d-flex align-items-center">
+        <div class="hero-overlay"></div>
+        <div class="container position-relative z-index-1">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-text-container" data-aos="fade-up">
+                    <h1 class="display-3 fw-bold text-white mb-4">
+                        UNLEASH YOUR <br>
+                        <span class="text-neon-red neon-glow">TRUE POTENTIAL</span>
+                    </h1>
+                    <p class="lead text-light mb-5">
+                        Join the ultimate fitness revolution. World-class trainers, personalized plans, and an elite community to help you crush your goals.
+                    </p>
+                    <div class="d-flex gap-3 hero-buttons">
+                        <a href="#" id="startJourneyBtn" class="btn btn-neon-red btn-lg">Start Journey</a>
+                        <a href="#memberships" class="btn btn-outline-light btn-lg glowing-border">Join Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 position-relative hero-image-container d-none d-lg-block">
+                    <!-- The hero image will be loaded via CSS or inline -->
+                    <img src="assets/img/hero.png" alt="Muscular Athlete" class="img-fluid hero-athlete">
+                    <div class="neon-circle-bg"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats/Features Banner -->
+    <section class="stats-section py-5">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-3 col-6">
+                    <div class="stat-card p-4 rounded-4 custom-bg-dark">
+                        <i class="fa-solid fa-users text-neon-red fs-1 mb-3"></i>
+                        <h3 class="fw-bold text-white">50k+</h3>
+                        <p class="text-muted mb-0">Members</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card p-4 rounded-4 custom-bg-dark">
+                        <i class="fa-solid fa-dumbbell text-neon-red fs-1 mb-3"></i>
+                        <h3 class="fw-bold text-white">100+</h3>
+                        <p class="text-muted mb-0">Programs</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card p-4 rounded-4 custom-bg-dark">
+                        <i class="fa-solid fa-award text-neon-red fs-1 mb-3"></i>
+                        <h3 class="fw-bold text-white">50+</h3>
+                        <p class="text-muted mb-0">Trainers</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card p-4 rounded-4 custom-bg-dark">
+                        <i class="fa-solid fa-location-dot text-neon-red fs-1 mb-3"></i>
+                        <h3 class="fw-bold text-white">15</h3>
+                        <p class="text-muted mb-0">Locations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Tools Section -->
+    <section class="quick-tools py-5 bg-darker">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-white">Discover Our <span class="text-neon-red">Features</span></h2>
+                <p class="text-muted">Everything you need to transform your body, all in one place.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card h-100 p-4 custom-bg-dark rounded-4 text-center hover-lift">
+                        <div class="icon-box bg-red-gradient text-white mx-auto mb-4">
+                            <i class="fa-solid fa-calculator fs-3"></i>
+                        </div>
+                        <h4 class="text-white fw-bold">BMI Calculator</h4>
+                        <p class="text-muted">Find out your current health status instantly with our advanced BMI tool.</p>
+                        <a href="bmi.html" class="text-neon-red fw-bold text-decoration-none">Calculate Now <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card h-100 p-4 custom-bg-dark rounded-4 text-center hover-lift">
+                        <div class="icon-box bg-red-gradient text-white mx-auto mb-4">
+                            <i class="fa-solid fa-fire fs-3"></i>
+                        </div>
+                        <h4 class="text-white fw-bold">Workout Plans</h4>
+                        <p class="text-muted">Tailored routines for weight loss, muscle gain, strength, and home workouts.</p>
+                        <a href="workouts.html" class="text-neon-red fw-bold text-decoration-none">Explore Plans <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card h-100 p-4 custom-bg-dark rounded-4 text-center hover-lift">
+                        <div class="icon-box bg-red-gradient text-white mx-auto mb-4">
+                            <i class="fa-solid fa-utensils fs-3"></i>
+                        </div>
+                        <h4 class="text-white fw-bold">Diet Planner</h4>
+                        <p class="text-muted">Get custom meal suggestions, macro tracking, and water reminders.</p>
+                        <a href="diet.html" class="text-neon-red fw-bold text-decoration-none">View Diet <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memberships Section -->
+    <section id="memberships" class="memberships py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-white">Premium <span class="text-neon-red">Memberships</span></h2>
+                <p class="text-muted">Choose the plan that fits your goals. No hidden fees.</p>
+            </div>
+            <div class="row justify-content-center g-4">
+                <!-- Silver Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card card custom-bg-dark border-0 h-100 rounded-4">
+                        <div class="card-body p-5 d-flex flex-column">
+                            <h4 class="text-white mb-1">Silver</h4>
+                            <div class="price text-neon-red display-4 fw-bold mb-4">$29<span class="fs-5 text-muted">/mo</span></div>
+                            <ul class="list-unstyled mb-5 flex-grow-1 text-muted">
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> Access to gym floor</li>
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> Locker room access</li>
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> 1 Free Group Class/week</li>
+                                <li class="mb-3 text-muted opacity-50"><i class="fa-solid fa-xmark me-2"></i> No Personal Trainer</li>
+                                <li class="text-muted opacity-50"><i class="fa-solid fa-xmark me-2"></i> No Diet Plan</li>
+                            </ul>
+                            <button class="btn btn-outline-light w-100 py-2">Select Plan</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gold Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card card custom-bg-dark border-neon-red h-100 rounded-4 transform-scale">
+                        <div class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-neon-red px-4 py-2 text-dark fw-bold">Most Popular</div>
+                        <div class="card-body p-5 d-flex flex-column">
+                            <h4 class="text-white mb-1">Gold</h4>
+                            <div class="price text-neon-red display-4 fw-bold mb-4">$59<span class="fs-5 text-muted">/mo</span></div>
+                            <ul class="list-unstyled mb-5 flex-grow-1 text-light">
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> Full Gym Access 24/7</li>
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> Unlimited Group Classes</li>
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> 2 PT Sessions/month</li>
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> Basic Diet Plan</li>
+                                <li class="text-muted opacity-50"><i class="fa-solid fa-xmark me-2"></i> No Massage Therapy</li>
+                            </ul>
+                            <button class="btn btn-neon-red w-100 py-2">Select Plan</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Platinum Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card card custom-bg-dark border-0 h-100 rounded-4">
+                        <div class="card-body p-5 d-flex flex-column">
+                            <h4 class="text-white mb-1">Platinum</h4>
+                            <div class="price text-neon-red display-4 fw-bold mb-4">$99<span class="fs-5 text-muted">/mo</span></div>
+                            <ul class="list-unstyled mb-5 flex-grow-1 text-muted">
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> Everything in Gold</li>
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> Unlimited PT Sessions</li>
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> Advanced Nutrition Tracking</li>
+                                <li class="mb-3"><i class="fa-solid fa-check text-neon-red me-2"></i> Spa & Massage Access</li>
+                                <li><i class="fa-solid fa-check text-neon-red me-2"></i> Guest Passes (2/month)</li>
+                            </ul>
+                            <button class="btn btn-outline-light w-100 py-2">Select Plan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section class="testimonials py-5 bg-darker">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-white">Success <span class="text-neon-red">Stories</span></h2>
+            </div>
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner text-center mx-auto" style="max-width: 800px;" id="reviewsContainer">
+                    <!-- Reviews dynamically loaded by scripts.js -->
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-outline-light glowing-border" data-bs-toggle="modal" data-bs-target="#addReviewModal">
+                    <i class="fa-solid fa-pen-to-square me-2"></i> Write a Review
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Review Modal -->
+    <div class="modal fade" id="addReviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-bg-dark border-dark text-white">
+                <div class="modal-header border-dark">
+                    <h5 class="modal-title">Share Your Success Story</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addReviewForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Your Name</label>
+                            <input type="text" class="form-control custom-input" id="reviewName" required placeholder="Ali Hassan">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Profile Picture</label>
+                            <input type="file" class="form-control custom-input" id="reviewImage" accept="image/*" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-muted">Your Review</label>
+                            <textarea class="form-control custom-input" id="reviewText" rows="3" required placeholder="Tell us about your experience..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-neon-red w-100 py-2">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Trigger (Mock) -->
+    <div class="ai-chatbot-trigger position-fixed bottom-0 end-0 m-4 z-index-10">
+        <button class="btn btn-neon-red rounded-circle p-3 shadow-lg d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-robot fs-4"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5 border-top border-dark">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="fw-bold text-uppercase mb-4">Muscle<span class="text-neon-red">Fitness</span></h3>
+                    <p class="text-muted">Empowering your fitness journey with cutting-edge tools, elite trainers, and a world-class facility.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-white fs-5 hover-red"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-white fs-5 hover-red"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="text-white fs-5 hover-red"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="text-white fs-5 hover-red"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-muted text-decoration-none hover-red">Home</a></li>
+                        <li class="mb-2"><a href="#memberships" class="text-muted text-decoration-none hover-red">Memberships</a></li>
+                        <li class="mb-2"><a href="workouts.html" class="text-muted text-decoration-none hover-red">Workouts</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-muted text-decoration-none hover-red">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5 class="text-white mb-4">Features</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="bmi.html" class="text-muted text-decoration-none hover-red">BMI Calculator</a></li>
+                        <li class="mb-2"><a href="diet.html" class="text-muted text-decoration-none hover-red">Diet Planner</a></li>
+                        <li class="mb-2"><a href="trainers.html" class="text-muted text-decoration-none hover-red">Book Trainer</a></li>
+                        <li class="mb-2"><a href="dashboard.html" class="text-muted text-decoration-none hover-red">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="text-white mb-4">Newsletter</h5>
+                    <p class="text-muted">Subscribe for fitness tips and exclusive offers.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control bg-dark border-dark text-white" placeholder="Email Address">
+                        <button class="btn btn-neon-red" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- YouTube Hidden Audio Player -->
+    <iframe id="youtubePlayer" style="width: 1px; height: 1px; position: absolute; opacity: 0.01; pointer-events: none; z-index: -9999;" allow="autoplay"></iframe>
+
+    <!-- Music Toggle Button -->
+    <div class="music-toggle position-fixed bottom-0 start-0 m-4 z-index-10">
+        <button id="musicBtn" class="btn btn-outline-light rounded-circle p-3 shadow-lg d-flex align-items-center justify-content-center bg-dark" style="width: 50px; height: 50px; opacity: 0.7;">
+            <i class="fa-solid fa-music"></i>
+        </button>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Scripts -->
+    <script src="scripts.js"></script>
+    <script>
+        let isPlaying = false;
+        const musicBtn = document.getElementById('musicBtn');
+        const ytPlayer = document.getElementById('youtubePlayer');
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                // Pause by removing the source
+                ytPlayer.src = "";
+                musicBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+                musicBtn.classList.remove('btn-neon-red');
+                musicBtn.classList.add('btn-outline-light');
+            } else {
+                // Play by setting the source with autoplay (Using official audio track which allows embeds)
+                ytPlayer.src = "https://www.youtube.com/embed/R9K15D9x53g?autoplay=1&loop=1&playlist=R9K15D9x53g";
+                musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                musicBtn.classList.remove('btn-outline-light');
+                musicBtn.classList.add('btn-neon-red');
+            }
+            isPlaying = !isPlaying;
+        });
+    </script>
+</body>
+</html>

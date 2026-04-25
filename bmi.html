@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator | MuscleFitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="index.html">
+                Muscle<span class="text-neon-red">Fitness</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="workouts.html">Workouts</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="bmi.html">BMI Calc</a></li>
+                    <li class="nav-item"><a class="nav-link" href="diet.html">Nutrition</a></li>
+                    <li class="nav-item"><a class="nav-link" href="trainers.html">Trainers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button id="themeToggle" class="btn btn-icon btn-outline-light rounded-circle">
+                        <i class="fa-solid fa-sun" id="themeIcon"></i>
+                    </button>
+                    <a href="login.html" class="btn btn-neon-red px-4 py-2">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-5 mt-5 bg-darker border-bottom border-dark">
+        <div class="container text-center py-4">
+            <h1 class="display-4 fw-bold text-white mb-3">BMI <span class="text-neon-red">Calculator</span></h1>
+            <p class="lead text-muted">Determine your body mass index and find your health category instantly.</p>
+        </div>
+    </header>
+
+    <!-- BMI Calculator Section -->
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8">
+                    <div class="card custom-bg-dark border-0 rounded-4 shadow-lg p-4 p-md-5">
+                        <form id="bmiForm">
+                            <div class="row g-3 mb-4">
+                                <div class="col-6">
+                                    <label class="form-label text-muted">Gender</label>
+                                    <select class="form-select custom-input" id="gender">
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label text-muted">Age</label>
+                                    <input type="number" class="form-control custom-input" id="age" placeholder="e.g. 25" min="2" max="120" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label text-muted d-flex justify-content-between">
+                                    Height (cm)
+                                    <span id="heightValue" class="text-neon-red fw-bold">170 cm</span>
+                                </label>
+                                <input type="range" class="form-range" id="height" min="100" max="250" value="170">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label text-muted d-flex justify-content-between">
+                                    Weight (kg)
+                                    <span id="weightValue" class="text-neon-red fw-bold">70 kg</span>
+                                </label>
+                                <input type="range" class="form-range" id="weight" min="30" max="200" value="70">
+                            </div>
+
+                            <button type="submit" class="btn btn-neon-red w-100 py-3 fs-5 mt-2">Calculate BMI</button>
+                        </form>
+
+                        <!-- Result Area -->
+                        <div id="bmiResult" class="mt-5 text-center d-none">
+                            <h4 class="text-muted mb-2">Your BMI is</h4>
+                            <div class="display-1 fw-bold text-white mb-3" id="bmiScore">0.0</div>
+                            <div class="badge fs-5 px-4 py-2 mb-4" id="bmiCategory">Normal</div>
+                            
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-info" style="width: 25%" title="Underweight"></div>
+                                <div class="progress-bar bg-success" style="width: 25%" title="Normal"></div>
+                                <div class="progress-bar bg-warning" style="width: 25%" title="Overweight"></div>
+                                <div class="progress-bar bg-danger" style="width: 25%" title="Obese"></div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2 text-muted small">
+                                <span>18.5</span>
+                                <span>25.0</span>
+                                <span>30.0</span>
+                            </div>
+                            
+                            <div class="mt-4 pt-3 border-top border-dark text-start">
+                                <p class="text-light mb-1"><i class="fa-solid fa-circle-info text-neon-red me-2"></i> <span id="bmiMessage"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 border-top border-dark bg-darker">
+        <div class="container text-center">
+            <h3 class="fw-bold text-uppercase mb-3">Muscle<span class="text-neon-red">Fitness</span></h3>
+            <p class="text-muted mb-0">&copy; 2026 MuscleFitness. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Trigger -->
+    <div class="ai-chatbot-trigger position-fixed bottom-0 end-0 m-4 z-index-10">
+        <button class="btn btn-neon-red rounded-circle p-3 shadow-lg d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-robot fs-4"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        // BMI Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const heightRange = document.getElementById('height');
+            const weightRange = document.getElementById('weight');
+            const heightValue = document.getElementById('heightValue');
+            const weightValue = document.getElementById('weightValue');
+            const bmiForm = document.getElementById('bmiForm');
+            const bmiResult = document.getElementById('bmiResult');
+            const bmiScore = document.getElementById('bmiScore');
+            const bmiCategory = document.getElementById('bmiCategory');
+            const bmiMessage = document.getElementById('bmiMessage');
+
+            heightRange.addEventListener('input', (e) => {
+                heightValue.textContent = e.target.value + ' cm';
+            });
+
+            weightRange.addEventListener('input', (e) => {
+                weightValue.textContent = e.target.value + ' kg';
+            });
+
+            bmiForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const h = parseInt(heightRange.value) / 100;
+                const w = parseInt(weightRange.value);
+                const bmi = (w / (h * h)).toFixed(1);
+
+                bmiScore.textContent = bmi;
+                bmiResult.classList.remove('d-none');
+
+                let category = '';
+                let badgeClass = '';
+                let message = '';
+
+                if (bmi < 18.5) {
+                    category = 'Underweight';
+                    badgeClass = 'bg-info';
+                    message = 'You are underweight. Consider consulting a nutritionist for a healthy weight gain plan.';
+                } else if (bmi >= 18.5 && bmi < 24.9) {
+                    category = 'Normal';
+                    badgeClass = 'bg-success';
+                    message = 'Great job! You are in a healthy weight range. Maintain your active lifestyle.';
+                } else if (bmi >= 25 && bmi < 29.9) {
+                    category = 'Overweight';
+                    badgeClass = 'bg-warning text-dark';
+                    message = 'You are slightly overweight. Check out our Weight Loss workout plans.';
+                } else {
+                    category = 'Obese';
+                    badgeClass = 'bg-danger';
+                    message = 'You are in the obese category. We highly recommend consulting a trainer and starting a tailored program.';
+                }
+
+                bmiCategory.textContent = category;
+                bmiCategory.className = 'badge fs-5 px-4 py-2 mb-4 ' + badgeClass;
+                bmiMessage.textContent = message;
+                
+                // Add an animation effect
+                bmiScore.classList.add('neon-glow');
+                setTimeout(() => bmiScore.classList.remove('neon-glow'), 1000);
+            });
+        });
+    </script>
+</body>
+</html>

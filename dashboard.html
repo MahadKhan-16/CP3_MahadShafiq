@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | MuscleFitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="index.html">
+                Muscle<span class="text-neon-red">Fitness</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="workouts.html">Workouts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bmi.html">BMI Calc</a></li>
+                    <li class="nav-item"><a class="nav-link" href="diet.html">Nutrition</a></li>
+                    <li class="nav-item"><a class="nav-link" href="trainers.html">Trainers</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button id="themeToggle" class="btn btn-icon btn-outline-light rounded-circle">
+                        <i class="fa-solid fa-sun" id="themeIcon"></i>
+                    </button>
+                    <!-- Logged in state dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+                            <img src="https://ui-avatars.com/api/?name=User&background=ff2a2a&color=fff" class="rounded-circle" width="30" height="30" alt="User">
+                            <span>My Account</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end custom-bg-dark border-dark">
+                            <li><a class="dropdown-item text-white hover-red" href="#"><i class="fa-solid fa-gear me-2"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider border-dark"></li>
+                            <li><a class="dropdown-item text-danger hover-red" href="index.html"><i class="fa-solid fa-sign-out-alt me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-4 mt-5 bg-darker border-bottom border-dark">
+        <div class="container py-3 d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h1 class="display-5 fw-bold text-white mb-0">Welcome back, <span class="text-neon-red" id="dashName">Athlete</span></h1>
+                <p class="text-muted mb-0">Here's your progress for this week.</p>
+            </div>
+            <button class="btn btn-neon-red mt-3 mt-md-0" data-bs-toggle="modal" data-bs-target="#logWorkoutModal">
+                <i class="fa-solid fa-plus me-2"></i>Log Workout
+            </button>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Stats Row -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-3 col-6">
+                    <div class="card custom-bg-dark border-0 rounded-4 p-4 text-center h-100 hover-lift">
+                        <i class="fa-solid fa-fire text-neon-red fs-2 mb-3"></i>
+                        <h2 class="text-white fw-bold mb-1" id="dashCalories">0</h2>
+                        <p class="text-muted small mb-0">Calories Burned</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card custom-bg-dark border-0 rounded-4 p-4 text-center h-100 hover-lift">
+                        <i class="fa-solid fa-calendar-check text-neon-red fs-2 mb-3"></i>
+                        <h2 class="text-white fw-bold mb-1" id="dashWorkouts">0</h2>
+                        <p class="text-muted small mb-0">Workouts Completed</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card custom-bg-dark border-0 rounded-4 p-4 text-center h-100 hover-lift">
+                        <i class="fa-solid fa-weight-scale text-neon-red fs-2 mb-3"></i>
+                        <h2 class="text-white fw-bold mb-1" id="dashWeight">0 kg</h2>
+                        <p class="text-muted small mb-0">Current Weight</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card custom-bg-dark border-0 rounded-4 p-4 text-center h-100 hover-lift">
+                        <i class="fa-solid fa-trophy text-warning fs-2 mb-3"></i>
+                        <h2 class="text-white fw-bold mb-1" id="dashStreak">0</h2>
+                        <p class="text-muted small mb-0">Day Streak</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Progress Chart -->
+                <div class="col-lg-8">
+                    <div class="card custom-bg-dark border-0 rounded-4 p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="text-white fw-bold mb-0">Weight Progress</h5>
+                            <select class="form-select form-select-sm custom-input w-auto">
+                                <option>Last 30 Days</option>
+                                <option>Last 3 Months</option>
+                                <option>This Year</option>
+                            </select>
+                        </div>
+                        <div style="height: 300px;">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Goals / Water Reminder -->
+                <div class="col-lg-4">
+                    <div class="card custom-bg-dark border-0 rounded-4 p-4 h-100">
+                        <h5 class="text-white fw-bold mb-4">Daily Goals</h5>
+                        
+                        <!-- Water -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between text-muted small mb-2">
+                                <span><i class="fa-solid fa-droplet text-info me-1"></i> Water Intake</span>
+                                <span id="waterText">1.5 / 3.0 L</span>
+                            </div>
+                            <div class="progress mb-2" style="height: 10px;">
+                                <div class="progress-bar bg-info progress-bar-striped progress-bar-animated" id="waterBar" style="width: 50%"></div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-info flex-grow-1" onclick="addWater()">+ 250ml</button>
+                            </div>
+                        </div>
+
+                        <!-- Steps -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between text-muted small mb-2">
+                                <span><i class="fa-solid fa-shoe-prints text-warning me-1"></i> Steps</span>
+                                <span>6,540 / 10,000</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-warning" style="width: 65%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Sleep -->
+                        <div>
+                            <div class="d-flex justify-content-between text-muted small mb-2">
+                                <span><i class="fa-solid fa-moon text-primary me-1"></i> Sleep</span>
+                                <span>6.5 / 8.0 hrs</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-primary" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity & Upcoming Booking -->
+            <div class="row g-4 mt-2">
+                <div class="col-lg-6">
+                    <div class="card custom-bg-dark border-0 rounded-4 p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="text-white fw-bold mb-0">Active Plans</h5>
+                            <a href="workouts.html" class="btn btn-sm btn-outline-light">Find More</a>
+                        </div>
+                        <div id="activePlansList">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="card custom-bg-dark border-0 rounded-4 p-4 mt-4">
+                        <h5 class="text-white fw-bold mb-4">Recent Activity</h5>
+                        <ul class="list-group list-group-flush bg-transparent" id="recentActivityList">
+                            <li class="list-group-item bg-transparent text-light border-dark px-0 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fa-solid fa-dumbbell text-neon-red me-2"></i> Upper Body Power
+                                    <br><small class="text-muted ms-4">Today, 08:00 AM</small>
+                                </div>
+                                <span class="badge bg-success">Completed</span>
+                            </li>
+                            <li class="list-group-item bg-transparent text-light border-dark px-0 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fa-solid fa-person-running text-info me-2"></i> 5km Run
+                                    <br><small class="text-muted ms-4">Yesterday</small>
+                                </div>
+                                <span class="badge bg-success">Completed</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card bg-red-gradient border-0 rounded-4 p-4 text-white hover-lift" id="upcomingBookingCard">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0">Upcoming Session</h5>
+                            <i class="fa-solid fa-calendar-alt fs-3"></i>
+                        </div>
+                        <h4 class="mb-1">No Upcoming Sessions</h4>
+                        <p class="mb-4 opacity-75">Book an elite trainer to push your limits.</p>
+                        <a href="trainers.html" class="btn btn-light text-danger fw-bold">Find a Trainer</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- AI Chatbot UI Modal/Offcanvas -->
+    <div class="offcanvas offcanvas-end custom-bg-dark text-white border-start border-dark shadow-lg" tabindex="-1" id="chatbotOffcanvas">
+        <div class="offcanvas-header border-bottom border-dark">
+            <h5 class="offcanvas-title fw-bold"><i class="fa-solid fa-robot text-neon-red me-2"></i> AI Assistant</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div class="chat-history flex-grow-1 overflow-auto mb-3" id="chatHistory">
+                <div class="d-flex mb-3">
+                    <div class="bg-darker p-3 rounded-3 text-light" style="max-width: 85%;">
+                        Assalam-o-Alaikum Brother! Mahad's Gym Assistant Here, How can I help you?
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input mt-auto">
+                <div class="input-group">
+                    <input type="text" id="chatInput" class="form-control custom-input" placeholder="Ask about diet, workouts...">
+                    <button class="btn btn-neon-red" type="button" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Trigger -->
+    <div class="position-fixed bottom-0 end-0 m-4 z-index-10">
+        <button class="btn btn-neon-red rounded-circle p-3 shadow-lg d-flex align-items-center justify-content-center hover-lift" style="width: 60px; height: 60px;" data-bs-toggle="offcanvas" data-bs-target="#chatbotOffcanvas">
+            <i class="fa-solid fa-robot fs-4"></i>
+        </button>
+    </div>
+
+    <!-- Log Workout Modal -->
+    <div class="modal fade" id="logWorkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-bg-dark border-dark text-white">
+                <div class="modal-header border-dark">
+                    <h5 class="modal-title">Log New Workout</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="logWorkoutForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Workout Type</label>
+                            <select class="form-select custom-input" id="workoutType" required>
+                                <option value="Strength Training">Strength Training</option>
+                                <option value="Cardio">Cardio</option>
+                                <option value="Yoga / Mobility">Yoga / Mobility</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Duration (mins)</label>
+                            <input type="number" class="form-control custom-input" id="workoutDuration" placeholder="45" required min="1">
+                        </div>
+                        <button type="submit" class="btn btn-neon-red w-100">Save Workout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5 border-top border-dark bg-darker mt-auto">
+        <div class="container text-center">
+            <h3 class="fw-bold text-uppercase mb-3">Muscle<span class="text-neon-red">Fitness</span></h3>
+            <p class="text-muted mb-0">&copy; 2026 MuscleFitness. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        // Chart.js Configuration
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('progressChart');
+            if (!ctx) return;
+            
+            // Wait for scripts.js to load data, Chart is rendered in scripts.js
+        });
+
+        // Water Tracker Logic
+        let waterIntake = 1.5; // Default overridden by scripts.js
+        function addWater() {
+            if (window.addWater) window.addWater();
+        }
+
+        // Chatbot Smart Logic
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const history = document.getElementById('chatHistory');
+            const text = input.value.trim();
+
+            if (text) {
+                // Add User Message
+                history.innerHTML += `
+                    <div class="d-flex justify-content-end mb-3">
+                        <div class="bg-neon-red text-white p-3 rounded-3 shadow-sm" style="max-width: 85%;">
+                            ${text}
+                        </div>
+                    </div>
+                `;
+                input.value = '';
+                history.scrollTop = history.scrollHeight;
+
+                // Simulate processing time
+                setTimeout(() => {
+                    const lowerText = text.toLowerCase();
+                    let reply = "";
+
+                    // Gym Keywords Dictionary
+                    const gymKeywords = ['gym', 'workout', 'diet', 'protein', 'fat', 'muscle', 'weight', 'cardio', 'exercise', 'supplements', 'creatine', 'water', 'sleep', 'chest', 'back', 'legs', 'arms', 'abs', 'health', 'fitness', 'calories', 'training'];
+                    
+                    const isGymRelated = gymKeywords.some(keyword => lowerText.includes(keyword));
+
+                    if (!isGymRelated) {
+                        reply = "I am strictly Mahad's Gym Assistant. Please ask me questions related to fitness, gym, diet, and workouts only!";
+                    } else {
+                        // Smart Responses based on context
+                        if (lowerText.includes('protein') || lowerText.includes('diet')) {
+                            reply = "For muscle gain, aim for 1.6-2.2g of protein per kg of bodyweight. Chicken, eggs, beef, and whey are excellent sources!";
+                        } else if (lowerText.includes('fat') || lowerText.includes('weight loss')) {
+                            reply = "To lose weight, you must be in a caloric deficit. Combine this with our 'HIIT Burn' plan from the Workouts section for the best results!";
+                        } else if (lowerText.includes('chest') || lowerText.includes('bench')) {
+                            reply = "For a bigger chest, focus on heavy compound movements like the Barbell Bench Press, Incline Dumbbell Press, and Dips.";
+                        } else if (lowerText.includes('creatine') || lowerText.includes('supplement')) {
+                            reply = "Creatine is highly researched and safe! Take 5g daily to improve strength and muscle mass. Whey protein is also great post-workout.";
+                        } else if (lowerText.includes('abs') || lowerText.includes('core')) {
+                            reply = "Abs are made in the kitchen! You need a low body fat percentage to see them. Pair a calorie deficit with exercises like planks and leg raises.";
+                        } else if (lowerText.includes('hello') || lowerText.includes('hi')) {
+                            reply = "Assalam-o-Alaikum! Ready to crush your fitness goals today?";
+                        } else {
+                            reply = "That's a solid fitness question! Consistency is key. Make sure you follow a structured plan from our Workouts section, track your diet, and stay hydrated.";
+                        }
+                    }
+
+                    // Add AI Message
+                    history.innerHTML += `
+                        <div class="d-flex mb-3">
+                            <div class="bg-darker p-3 rounded-3 text-light border border-danger shadow-sm" style="max-width: 85%;">
+                                ${reply}
+                            </div>
+                        </div>
+                    `;
+                    history.scrollTop = history.scrollHeight;
+                }, 800);
+            }
+        }
+
+        // Trigger chat send on Enter key
+        document.getElementById('chatInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+    </script>
+</body>
+</html>

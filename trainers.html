@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainers & Booking | MuscleFitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top scrolled" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="index.html">
+                Muscle<span class="text-neon-red">Fitness</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="workouts.html">Workouts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bmi.html">BMI Calc</a></li>
+                    <li class="nav-item"><a class="nav-link" href="diet.html">Nutrition</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="trainers.html">Trainers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button id="themeToggle" class="btn btn-icon btn-outline-light rounded-circle">
+                        <i class="fa-solid fa-sun" id="themeIcon"></i>
+                    </button>
+                    <a href="login.html" class="btn btn-neon-red px-4 py-2">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-5 mt-5 bg-darker border-bottom border-dark">
+        <div class="container text-center py-4">
+            <h1 class="display-4 fw-bold text-white mb-3">Elite <span class="text-neon-red">Trainers</span></h1>
+            <p class="lead text-muted">Book a personal session with our world-class fitness experts.</p>
+        </div>
+    </header>
+
+    <!-- Trainer Profiles -->
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="row g-4" id="trainersContainer">
+                <!-- Trainers dynamically loaded by scripts.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-bg-dark border-dark text-white">
+                <div class="modal-header border-dark">
+                    <h5 class="modal-title" id="bookingModalLabel">Book a Session with <span id="modalTrainerName" class="text-neon-red"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Select Date</label>
+                            <input type="date" class="form-control custom-input" id="bookDate" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-muted">Select Time Slot</label>
+                            <select class="form-select custom-input" id="bookTime" required>
+                                <option value="08:00 AM">08:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                                <option value="07:00 PM">07:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Special Requests / Goals</label>
+                            <textarea class="form-control custom-input" rows="3" placeholder="I want to focus on..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-neon-red w-100 py-2">Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5 border-top border-dark bg-darker">
+        <div class="container text-center">
+            <h3 class="fw-bold text-uppercase mb-3">Muscle<span class="text-neon-red">Fitness</span></h3>
+            <p class="text-muted mb-0">&copy; 2026 MuscleFitness. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Trigger -->
+    <div class="ai-chatbot-trigger position-fixed bottom-0 end-0 m-4 z-index-10">
+        <button class="btn btn-neon-red rounded-circle p-3 shadow-lg d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="fa-solid fa-robot fs-4"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookBtns = document.querySelectorAll('.book-btn');
+            const modalTrainerName = document.getElementById('modalTrainerName');
+            const bookingForm = document.getElementById('bookingForm');
+
+            bookBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const trainerName = e.target.getAttribute('data-trainer');
+                    modalTrainerName.textContent = trainerName;
+                });
+            });
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert(`Session booked successfully with ${modalTrainerName.textContent}!\nCheck your dashboard for details.`);
+                const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+                modal.hide();
+                bookingForm.reset();
+            });
+
+            // Set min date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookDate').setAttribute('min', today);
+        });
+    </script>
+</body>
+</html>
